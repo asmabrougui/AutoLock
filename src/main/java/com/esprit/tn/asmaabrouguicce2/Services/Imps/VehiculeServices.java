@@ -1,6 +1,7 @@
 package com.esprit.tn.asmaabrouguicce2.Services.Imps;
 
 import com.esprit.tn.asmaabrouguicce2.Domain.Agence;
+import com.esprit.tn.asmaabrouguicce2.Domain.CategorieVehicule;
 import com.esprit.tn.asmaabrouguicce2.Domain.Equipement;
 import com.esprit.tn.asmaabrouguicce2.Domain.Vehicule;
 import com.esprit.tn.asmaabrouguicce2.Repository.IAgenceRepository;
@@ -12,7 +13,9 @@ import com.esprit.tn.asmaabrouguicce2.web.mapper.VehiculeMapper;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import com.esprit.tn.asmaabrouguicce2.Domain.CategorieVehicule;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -110,6 +113,14 @@ public class VehiculeServices implements IVehiculeService {
     //}
 
 
+    @Override
+    public List<Vehicule> afficherVehiculesParCategorie(CategorieVehicule categorie) {
+        return iVehiculeRepository.findByCategorieVehicule(categorie);
+    }
 
-
-}
+    @Override
+    public List<Vehicule> afficherVehiculesParCategorieEtTarif(CategorieVehicule categorie,
+                                                               BigDecimal min,
+                                                               BigDecimal max) {
+        return iVehiculeRepository.findByCategorieVehiculeAndTarifJournalierBetween(categorie, min, max);
+    }}

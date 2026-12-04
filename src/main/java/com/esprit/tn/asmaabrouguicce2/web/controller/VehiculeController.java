@@ -1,5 +1,6 @@
 package com.esprit.tn.asmaabrouguicce2.web.controller;
 
+import com.esprit.tn.asmaabrouguicce2.Domain.CategorieVehicule;
 import com.esprit.tn.asmaabrouguicce2.Domain.Vehicule;
 import com.esprit.tn.asmaabrouguicce2.Services.IVehiculeService;
 import com.esprit.tn.asmaabrouguicce2.web.dto.VehiculeDto;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
+import java.math.BigDecimal;
 import java.util.List;
 @Tag(name = "VehiculeAsma" , description = "Gestion Vehicules")
 @RestController
@@ -66,6 +68,17 @@ public class VehiculeController {
     public VehiculeDto getVehiculeDto(@PathVariable Long idVehicule) {
         return iVehiculeService.getVehiculeDto(idVehicule);
     }
+    @GetMapping("/listerVehiculeCategorie/{categorie}")
+    List<Vehicule> listerVehiculeCategorie(@PathVariable CategorieVehicule categorie) {
+        return iVehiculeService.afficherVehiculesParCategorie(categorie);
+    }
+    @GetMapping("/listerVehiculeCategorieTarif/{categorie}")
+    List<Vehicule> listerVehiculeCategorieTarif(@PathVariable CategorieVehicule categorie,
+                                                @RequestParam BigDecimal min,
+                                                @RequestParam BigDecimal max) {
+        return iVehiculeService.afficherVehiculesParCategorieEtTarif(categorie, min, max);
+    }
 }
+
 
 
