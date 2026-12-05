@@ -3,13 +3,11 @@ package com.esprit.tn.asmaabrouguicce2.Services;
 import com.esprit.tn.asmaabrouguicce2.Domain.CategorieVehicule;
 import com.esprit.tn.asmaabrouguicce2.Domain.StatutVehicule;
 import com.esprit.tn.asmaabrouguicce2.Domain.Vehicule;
-import com.esprit.tn.asmaabrouguicce2.web.dto.VehiculeDto;
-import com.esprit.tn.asmaabrouguicce2.web.dto.VehiculeRequestDTO;
-import com.esprit.tn.asmaabrouguicce2.web.dto.VehiculeResponseDTO;
-import com.esprit.tn.asmaabrouguicce2.web.dto.VehiculeResumeDTO;
+import com.esprit.tn.asmaabrouguicce2.web.dto.*;
 import org.yaml.snakeyaml.events.Event;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IVehiculeService {
@@ -41,6 +39,14 @@ public interface IVehiculeService {
     List<VehiculeResumeDTO> findTop3MoinsChers();
     List<VehiculeResumeDTO> findByAgence(Long agenceId);
     List<VehiculeResumeDTO> findSansAgence();
+
+    List<VehiculeResumeDTO> findByVilleAgence(String ville);
+    List<VehiculeResumeDTO> findByEquipement(String libelle);
+    List<VehiculeResumeDTO> findAvecAuMoinsNEquipements(long n);
+    List<VehiculeResumeDTO> findReservesParClient(Long clientId);
+    List<VehiculeResumeDTO> findJamaisReserves();
+    List<VehiculeResumeDTO> findEnMaintenanceLe(LocalDate date);
+    List<NbVehiculesAgenceDTO> compterParAgence();
 
     void alert();
     }

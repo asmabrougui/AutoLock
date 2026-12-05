@@ -4,11 +4,13 @@ import com.esprit.tn.asmaabrouguicce2.Domain.CategorieVehicule;
 import com.esprit.tn.asmaabrouguicce2.Domain.StatutVehicule;
 import com.esprit.tn.asmaabrouguicce2.Domain.Vehicule;
 import com.esprit.tn.asmaabrouguicce2.Services.IVehiculeService;
+import com.esprit.tn.asmaabrouguicce2.web.dto.NbVehiculesAgenceDTO;
 import com.esprit.tn.asmaabrouguicce2.web.dto.VehiculeRequestDTO;
 import com.esprit.tn.asmaabrouguicce2.web.dto.VehiculeResponseDTO;
 import com.esprit.tn.asmaabrouguicce2.web.dto.VehiculeResumeDTO;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +18,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 @Tag(name = "VehiculeAsma", description = "Gestion Vehicules")
@@ -164,6 +167,41 @@ public class VehiculeController {
         return iVehiculeService.findSansAgence();
     }
 
+    @GetMapping("/ville/{ville}")
+    public List<VehiculeResumeDTO> findByVilleAgence(@PathVariable String ville) {
+        return iVehiculeService.findByVilleAgence(ville);
+    }
+
+    @GetMapping("/equipement/{libelle}")
+    public List<VehiculeResumeDTO> findByEquipement(@PathVariable String libelle) {
+        return iVehiculeService.findByEquipement(libelle);
+    }
+
+    @GetMapping("/equipements-min/{n}")
+    public List<VehiculeResumeDTO> findAvecAuMoinsNEquipements(@PathVariable long n) {
+        return iVehiculeService.findAvecAuMoinsNEquipements(n);
+    }
+
+    @GetMapping("/client/{clientId}")
+    public List<VehiculeResumeDTO> findReservesParClient(@PathVariable Long clientId) {
+        return iVehiculeService.findReservesParClient(clientId);
+    }
+
+    @GetMapping("/jamais-reserves")
+    public List<VehiculeResumeDTO> findJamaisReserves() {
+        return iVehiculeService.findJamaisReserves();
+    }
+
+    @GetMapping("/maintenance/{date}")
+    public List<VehiculeResumeDTO> findEnMaintenanceLe(
+            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return iVehiculeService.findEnMaintenanceLe(date);
+    }
+
+    @GetMapping("/stats/agences")
+    public List<NbVehiculesAgenceDTO> compterParAgence() {
+        return iVehiculeService.compterParAgence();
+    }
 
 
 }
